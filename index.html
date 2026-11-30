@@ -1,8 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="service">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Yellowfir Group Limited 黄杉集团：香港注册的跨境可再生能源服务公司，提供光伏与风电开发、战略投资、国际财税筹划、全球身份规划与专业财务模型软件。">
+    <meta name="page-type" content="service">
+    <meta name="site-kind" content="other">
+    <meta name="theme-color" content="#0a1a1a">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Yellowfir Group Limited">
+    <meta property="og:title" content="Yellowfir Group Limited | 绿色能源 · 跨境投资 · 专业咨询">
+    <meta property="og:description" content="跨境可再生能源投资与综合咨询：光伏与风电开发、战略投资、国际财税筹划、全球身份规划。">
+    <meta property="og:url" content="https://www.yellowfir.com/">
+    <meta property="og:image" content="https://www.yellowfir.com/icon-512.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Yellowfir Group Limited | 绿色能源 · 跨境投资 · 专业咨询">
+    <meta name="twitter:description" content="跨境可再生能源投资与综合咨询：光伏与风电开发、战略投资、国际财税筹划、全球身份规划。">
+    <meta name="twitter:image" content="https://www.yellowfir.com/icon-512.png">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -29,6 +43,34 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        /* 全站统一左右边线：header / section / CTA / footer 共用同一变量 */
+        :root { --edge: 6%; }
+
+        /* 跳到主内容：仅键盘聚焦时出现 */
+        .skip-link {
+            position: absolute;
+            left: 8px;
+            top: -60px;
+            z-index: 2000;
+            background: #00d084;
+            color: #061a14;
+            font-weight: 700;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: none;
+        }
+        .skip-link:focus { top: 8px; }
+
+        /* 焦点可见：键盘用户任何控件都能看见（对比 ≥3:1） */
+        a:focus-visible,
+        button:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 3px solid #00d084;
+            outline-offset: 3px;
+            border-radius: 4px;
         }
 
         body {
@@ -71,7 +113,7 @@
             background: rgba(21, 4, 4, 0.85);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            padding: 0 4%;
+            padding: 0 var(--edge);
             z-index: 1000;
             display: flex;
             align-items: center;
@@ -156,6 +198,10 @@
             border-bottom: 2px solid transparent;
             padding: 4px 2px;
             white-space: nowrap;
+            /* 触控目标 ≥44px */
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
         }
         nav a:hover, nav a:active {
             color: #00d084;
@@ -178,7 +224,7 @@
 
         .hero-art-text {
             max-width: 70%;
-            margin: 0 6% 10% 0;
+            margin: 0 var(--edge) 10% 0;
             text-align: right;
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
@@ -190,7 +236,7 @@
             animation: fadeSlideUp 0.9s ease-out;
         }
 
-        .hero-art-text h2 {
+        .hero-art-text h1 {
             font-size: clamp(1.95rem, 5.25vw, 3.75rem);
             font-weight: 800;
             background: linear-gradient(130deg, #FFFFFF, #c3ffe6, #00d084);
@@ -216,7 +262,7 @@
         }
 
         .section {
-            padding: 5rem 6%;
+            padding: 5rem var(--edge);
         }
         .section-alt {
             background: rgba(8, 22, 22, 0.2);
@@ -401,7 +447,7 @@
         }
         /* 极小屏 — 窄手机 (<400px) */
         @media (max-width: 399px) {
-            header { padding: 0 3%; }
+            header { padding: 0 var(--edge); }
             .logo-img { height: 36px; }
             .foot-logo { height: 74px !important; }
             .brand-name { font-size: 0.75rem; letter-spacing: 0; }
@@ -410,13 +456,13 @@
             nav a { font-size: clamp(0.45rem, 2vw, 0.65rem); padding: 6px 3px; }
             .hero { min-height: 420px; background-position: center 80%; }
             .hero-art-text {
-                margin: 0 3% 10% 0;
+                margin: 0 var(--edge) 10% 0;
                 width: fit-content;
                 max-width: 88%;
                 padding: 0.7rem 1rem;
                 border-radius: 18px;
             }
-            .hero-art-text h2 { font-size: 1.5rem; }
+            .hero-art-text h1 { font-size: 1.5rem; }
             .hero-art-text p:last-child { display: none; }
             .stats { gap: 1.2rem; padding: 1.2rem; }
             .stat-number { font-size: 2rem; }
@@ -433,6 +479,7 @@
         }
 
         @media (max-width: 768px) {
+            :root { --edge: 5%; }
             body {
                 background: #0a1a1a;
             }
@@ -442,7 +489,7 @@
                     url('风电光伏电站2.jpg') left center / cover;
             }
             header {
-                padding: 0 4%;
+                padding: 0 var(--edge);
                 flex-wrap: wrap;
             }
             .logo-img { height: 38px; }
@@ -463,24 +510,24 @@
                 line-height: 1;
             }
             .brand-tagline::before { content: none; }
-            nav { gap: 4px; justify-content: center; flex-shrink: 1; width: 100%; }
-            nav a { font-size: clamp(0.5rem, 2.5vw, 0.72rem); padding: 6px 4px; }
+            nav { gap: 2px; row-gap: 2px; justify-content: center; flex-wrap: nowrap; flex-shrink: 1; width: 100%; }
+            nav a { font-size: clamp(0.5rem, 2.15vw, 0.7rem); padding: 8px 2px; }
             .hero {
                 background: url('风电光伏电站2.jpg') center 80% / cover;
                 background-attachment: scroll;
                 min-height: 460px;
             }
             .hero-art-text {
-                margin: 0 4% 12% 0;
+                margin: 0 var(--edge) 12% 0;
                 width: fit-content;
                 max-width: 80%;
                 padding: 0.9rem 1.1rem;
                 border-radius: 22px;
             }
-            .hero-art-text h2 { font-size: 1.7rem; margin-bottom: 0.5rem; }
+            .hero-art-text h1 { font-size: 1.7rem; margin-bottom: 0.5rem; }
             .hero-art-text p { font-size: 0.82rem; letter-spacing: 0.5px; }
             .hero-art-text p:last-child { font-size: 0.75rem; }
-            .section { padding: 2.5rem 5%; }
+            .section { padding: 2.5rem var(--edge); }
             .section-alt { background: rgba(8, 22, 22, 0.15); }
             .business-card { background: rgba(12, 32, 28, 0.15); }
             .contact-flex { background: rgba(8, 20, 18, 0.15); }
@@ -503,14 +550,14 @@
                 padding-top: 1.2rem;
                 border-top: 1px solid #2c5b52;
             }
-            .cta-final { margin: 3rem auto 0; }
+            .cta-final { margin: 0 auto; padding: 3rem var(--edge) 0; }
             .cta-final .logo-img { height: 140px !important; }
-            footer.site { margin-top: 3rem; padding: 2rem 1rem; }
+            footer.site { margin-top: 3rem; padding: 2rem var(--edge); }
         }
 
         /* 平板和小屏桌面 (769-1024px) */
         @media (min-width: 769px) and (max-width: 1024px) {
-            .hero-art-text { max-width: 75%; margin: 0 6% 14% 0; }
+            .hero-art-text { max-width: 75%; margin: 0 var(--edge) 14% 0; }
             .grid-4 { grid-template-columns: repeat(2, 1fr); }
             .projects-showcase { gap: 1.2rem; }
             .stats { gap: 1.2rem; }
@@ -520,7 +567,8 @@
 
         /* 大屏优化 (1025px+) */
         @media (min-width: 1025px) {
-            .section { padding: 5rem 8%; }
+            :root { --edge: 8%; }
+            .section { padding: 5rem var(--edge); }
             .grid-4 { grid-template-columns: repeat(4, 1fr); }
         }
 
@@ -561,9 +609,10 @@
         /* CTA */
         .cta-final {
             text-align: center;
-            max-width: 70rem;
-            margin: 7rem auto 0;
-            padding: 0 1.5rem;
+            /* 与全站同一条左右边线；用 padding 而非 margin，内容不贴顶部边线 */
+            max-width: none;
+            margin: 0 auto;
+            padding: 7rem var(--edge) 0;
             width: 100%;
         }
         .cta-final h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
@@ -579,7 +628,7 @@
         footer.site {
             margin-top: 6rem;
             border-top: 1px solid rgba(44, 91, 82, 0.4);
-            padding: 3rem 1rem 2rem;
+            padding: 3rem var(--edge) 2rem;
             text-align: center;
             background: rgba(2, 10, 8, 0.55);
             backdrop-filter: blur(2px);
@@ -593,7 +642,14 @@
         /* 社交图标 touch target 增大 */
         .contact-flex a[target="_blank"] {
             padding: 8px 8px 8px 0;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+        }
+        .contact-item a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
         }
 
         /* 联系方式内项目在手机上自动换行 */
@@ -617,34 +673,47 @@
             word-break: break-all;
             overflow-wrap: break-word;
         }
+        /* 移动端两栏取消最小宽，避免 320px 横向溢出（原 min-width 写在媒体查询之后会反向覆盖） */
+        @media (max-width: 768px) {
+            .about-cn, .about-en { min-width: 0; }
+        }
+        /* 320 及以下导航允许折行并略收字号，保证不越出屏幕（≥360 仍单行） */
+        @media (max-width: 359px) {
+            nav { flex-wrap: wrap; gap: 3px; row-gap: 2px; }
+            nav a { font-size: 0.62rem; padding: 6px 3px; }
+        }
     </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main">跳到主内容 Skip to content</a>
+
 <header>
     <div class="logo-area">
         <!-- 替换为真实的 image.png 的公司logo (Base64 编码保证独立展示) -->
-        <img class="logo-img" src="logo/svg/yellowfir-logo-horizontal-on-dark-blue.svg" alt="Yellowfir Group Limited">
+        <img class="logo-img" src="logo/svg/yellowfir-logo-horizontal-on-dark-blue.svg" alt="Yellowfir Group Limited 官方标志" width="121" height="44" decoding="async">
         <div class="brand-text">   
             <span class="brand-name">Yellowfir Group</span>
             <span class="brand-tagline">Green Energy · Investment · Consultant</span>
         </div>
     </div>
-    <nav>
-        <a href="#about"><i class="fas fa-leaf"></i> 关于 about</a>
-        <a href="#business"><i class="fas fa-solar-panel"></i> 业务 Business</a>
-        <a href="#projects"><i class="fas fa-charging-station"></i> 项目 Projects</a>
-        <a href="#software"><i class="fas fa-laptop-code"></i> 软件 Software</a>
-        <a href="#contact"><i class="fas fa-envelope"></i> 联系 Contact</a>
+    <nav aria-label="主导航 Main navigation">
+        <a href="#about"><i class="fas fa-leaf" aria-hidden="true"></i> 关于 about</a>
+        <a href="#business"><i class="fas fa-solar-panel" aria-hidden="true"></i> 业务 Business</a>
+        <a href="#projects"><i class="fas fa-charging-station" aria-hidden="true"></i> 项目 Projects</a>
+        <a href="#software"><i class="fas fa-laptop-code" aria-hidden="true"></i> 软件 Software</a>
+        <a href="#contact"><i class="fas fa-envelope" aria-hidden="true"></i> 联系 Contact</a>
     </nav>
 </header>
+
+<main id="main" tabindex="-1">
 
 <!-- HERO 艺术字靠下靠右 -->
 <section class="hero">
     <div class="hero-art-text">
-        <h2>绿色能源，<br>点亮未来</h2>
-        <p>Green Energy, Lighting up the Future</p>
-        <p style="font-size: 1rem; margin-top: 12px;">Leading Renewable Energy Developer</p>
+        <h1>绿色能源，<br>点亮未来</h1>
+        <p lang="en">Green Energy, Lighting up the Future</p>
+        <p lang="en" style="font-size: 1rem; margin-top: 12px;">Leading Renewable Energy Developer</p>
     </div>
 </section>
 
@@ -654,7 +723,7 @@
     
     <!-- Logo 区域（可选，放在标题下方） -->
     <div style="display: flex; justify-content: center; margin-bottom: 2rem;">
-        <img src="logo/svg/yellowfir-icon-on-dark-blue.svg" alt="Yellowfir Group Limited" style="width:100%; max-width:150px; border: none; padding: 0; background: transparent;">
+        <img src="logo/svg/yellowfir-icon-on-dark-blue.svg" alt="Yellowfir Group Limited 标志徽记" width="150" height="150" loading="lazy" decoding="async" style="width:100%; max-width:150px; border: none; padding: 0; background: transparent;">
     </div>        
     
     <!-- 中英文双栏布局 -->
@@ -668,10 +737,10 @@
         </div>
         
         <!-- 英文栏 -->
-        <div class="about-en">
+        <div class="about-en" lang="en">
             <p><span class="highlight">Yellowfir Group Limited</span> is a Hong Kong-registered comprehensive renewable energy service company (Company Registration No.: 78751009), specializing in new energy development, investment, and integrated services across related sectors. Its board members have previously held core strategic investment roles in major state-owned power enterprises in mainland China, bringing over a decade of hands-on experience across the entire value chain of <span class="highlight">wind and solar power development, investment, construction, and operation</span>.</p>
             <p>Driven by the mission of "Green Energy, Powering a Bright Future," the company delivers efficient and sustainable energy solutions to target countries through technological innovation and international cooperation. With a strategic focus on Central Asia, Yellowfir has established a strong presence in the Kyrgyzstan market, co-developing a <span class="highlight">600MW solar PV project</span> in partnership with local stakeholders. The company is also planning a <span class="highlight">2GW green energy + green agriculture and animal husbandry industrial park</span>, capable of generating 3 billion kWh of clean electricity annually, positioning itself as a benchmark for green economy development in Central Asia.</p>
-            <p>Core Competitiveness: <strong>Localized operations</strong> (deep understanding of policies and regulations), <strong>international collaboration</strong> (integrating world-class technologies and capital), and <strong>expert advisory teams</strong> (covering investment structuring, tax, legal, and full project lifecycle management). Yellowfir is committed to becoming a leader in cross-border renewable energy and comprehensive consulting services.</p>
+            <p>Core Competitiveness: <strong>Localized operations</strong> (deep understanding of policies and regulations), <strong>international collaboration</strong> (integrating advanced technologies and capital), and <strong>expert advisory teams</strong> (covering investment structuring, tax, legal, and full project lifecycle management). Yellowfir is committed to becoming a leader in cross-border renewable energy and comprehensive consulting services.</p>
         </div>
     </div>
 </section>
@@ -682,47 +751,47 @@
     <div class="grid-4">
         <!-- 1. 可再生能源开发 Renewable Energy-->
         <div class="business-card">
-            <img class="card-img" src="风电光伏电站1.jpeg" alt="Renewable Energy Development">
+            <img class="card-img" src="风电光伏电站1.jpeg" alt="光伏板阵列与风力发电机的可再生能源电站" width="900" height="600" loading="lazy" decoding="async">
             <div class="card-content">
                 <div class="icon-tag"><i class="fas fa-solar-panel"></i></div>
                 <h3>可再生能源开发 Renewable Energy</h3>
                 <p style="text-align: justify;">太阳能、风能及储能项目规划、设计与建设。从资源评估、可研到EPC实施，推动区域能源绿色转型，助力净零排放目标。</p>
-                <p style="text-align: justify;">Solar, wind, and energy storage project planning, design, and construction. From resource assessment and feasibility studies to EPC implementation, driving regional energy transition and contributing to net-zero emission goals.</p>
+                <p lang="en" style="text-align: justify;">Solar, wind, and energy storage project planning, design, and construction. From resource assessment and feasibility studies to EPC implementation, driving regional energy transition and contributing to net-zero emission goals.</p>
             </div>
         </div>
         <!-- 2. 战略和投资 -->
         <div class="business-card">
-            <img class="card-img" src="战略投资.jpg" alt="战略与投资">
+            <img class="card-img" src="战略投资.jpg" alt="打字机纸页显示 STARTUP INVESTMENTS（战略与投资）" width="900" height="600" loading="lazy" decoding="async">
             <div class="card-content">
                 <div class="icon-tag"><i class="fas fa-chart-line"></i></div>
                 <h3>战略和投资 Strategy & Investment</h3>
                 <p style="text-align: justify;">跨境投资架构设计、项目风险评估、融资方案、新能源绿地投资及并购顾问，为企业提供高价值战略增长路径。</p>
-                <p style="text-align: justify;">Cross-border investment structure design, project risk assessment, financing solutions, greenfield renewable energy investment, and M&A advisory, providing enterprises with high-value strategic growth paths.</p>
+                <p lang="en" style="text-align: justify;">Cross-border investment structure design, project risk assessment, financing solutions, greenfield renewable energy investment, and M&A advisory, providing enterprises with high-value strategic growth paths.</p>
             </div>
         </div>
         <!-- 3. 财税咨询 -->
         <div class="business-card">
-            <img class="card-img" src="财税咨询.jpg" alt="财税咨询">
+            <img class="card-img" src="finance-consulting.jpg" alt="财务报表、计算器与笔记本的办公桌面（财税咨询）" width="960" height="640" loading="lazy" decoding="async">
             <div class="card-content">
                 <div class="icon-tag"><i class="fas fa-calculator"></i></div>
                 <h3>财税咨询 Financial and tax consulting</h3>
                 <p style="text-align: justify;">跨境税务筹划、国际财税架构、绿地项目财务模型、合规申报及长期财务规划，确保资金效率及稳健收益。</p>
-                <p style="text-align: justify;">Cross-border tax planning, international fiscal and tax structuring, financial modeling for greenfield projects, compliance filing, and long-term financial planning to ensure capital efficiency and stable returns.</p>
+                <p lang="en" style="text-align: justify;">Cross-border tax planning, international fiscal and tax structuring, financial modeling for greenfield projects, compliance filing, and long-term financial planning to ensure capital efficiency and stable returns.</p>
             </div>
         </div>
         <!-- 4. 移民咨询（涉外身份规划配套） -->
         <div class="business-card">
-            <img class="card-img" src="移民咨询.jpg" alt="移民与全球身份规划">
+            <img class="card-img" src="移民咨询.jpg" alt="两本护照与旅行证件（移民与全球身份规划）" width="900" height="675" loading="lazy" decoding="async">
             <div class="card-content">
                 <div class="icon-tag"><i class="fas fa-passport"></i></div>
                 <h3>移民咨询 Immigration consultation</h3>
                 <p style="text-align: justify;">全球身份规划、投资移民、海外安居及家族办公室配套服务，结合新能源产业投资提供定制化居留与公民身份方案。</p>
-                <p style="text-align: justify;">Global identity planning, investment immigration, overseas relocation, and family office support services, offering customized residency and citizenship solutions integrated with renewable energy industry investments.</p>
+                <p lang="en" style="text-align: justify;">Global identity planning, investment immigration, overseas relocation, and family office support services, offering customized residency and citizenship solutions integrated with renewable energy industry investments.</p>
             </div>
         </div>
     </div>
-    <p style="margin-top: 2rem; font-size: 0.9rem; text-align: center; color: #bbdfd5;"><i class="fas fa-globe-asia"></i> 四大板块协同赋能，提供从绿色能源开发到跨境投资、财税及身份规划的一站式专业服务。</p>
-    <p style="margin-top: 2rem; font-size: 0.9rem; text-align: center; color: #bbdfd5;"><i class="fas fa-globe-asia"></i> Four business divisions work in synergy to deliver one-stop professional services spanning green energy development, cross-border investment, tax and finance, and identity planning.</p>
+    <p style="margin-top: 2rem; font-size: 0.9rem; text-align: center; color: #bbdfd5;"><i class="fas fa-globe-asia" aria-hidden="true"></i> 四大板块协同赋能，提供从绿色能源开发到跨境投资、财税及身份规划的一站式专业服务。</p>
+    <p lang="en" style="margin-top: 2rem; font-size: 0.9rem; text-align: center; color: #bbdfd5;"><i class="fas fa-globe-asia" aria-hidden="true"></i> Four business divisions work together to deliver one-stop professional services spanning green energy development, cross-border investment, tax and finance, and identity planning.</p>
 </section>
 
 <!-- 重点项目板块（突出吉国项目）-->
@@ -730,25 +799,25 @@
     <h2 class="section-title">标志性项目  Landmark Project</h2>
     <div class="projects-showcase">
         <div class="project-item">
-            <i class="fas fa-solar-panel" style="font-size: 2rem; color:#00d084;"></i>
+            <i class="fas fa-solar-panel" aria-hidden="true" style="font-size: 2rem; color:#00d084;"></i>
             <h3 style="margin: 12px 0;">巴特肯 600MW 光伏电站</h3>
-            <h3 style="margin: 12px 0;">Batken 600MW Photovoltaic Power Plant</h3>
+            <h3 lang="en" style="margin: 12px 0;">Batken 600MW Photovoltaic Power Plant</h3>
             <p style="text-align: justify;">吉尔吉斯斯坦 · 巴特肯州，已完成阶段性开发，年均可提供约9亿度清洁电力，助推区域能源独立与低碳转型。</p>
-            <p style="text-align: justify;">Batken Region, Kyrgyzstan · Phase development completed, capable of supplying approximately 900 million kWh of clean electricity annually, boosting regional energy independence and low-carbon transition.</p>
+            <p lang="en" style="text-align: justify;">Batken Region, Kyrgyzstan · Phase development completed, capable of supplying approximately 900 million kWh of clean electricity annually, boosting regional energy independence and low-carbon transition.</p>
         </div>
         <div class="project-item">
-            <i class="fas fa-industry" style="font-size: 2rem; color:#00d084;"></i>
+            <i class="fas fa-industry" aria-hidden="true" style="font-size: 2rem; color:#00d084;"></i>
             <h3 style="margin: 12px 0;">2GW 绿色能源+农牧产业园</h3>
-            <h3 style="margin: 12px 0;">2GW Green Energy + Agriculture and Animal Husbandry Industrial Park</h3>
+            <h3 lang="en" style="margin: 12px 0;">2GW Green Energy + Agriculture and Animal Husbandry Industrial Park</h3>
             <p style="text-align: justify;">总规划 2GW 风光储一体化 + 生态农业，预计年发电30亿度，构建绿色循环经济标杆，吸引国际绿色资本。</p>
-            <p style="text-align: justify;">With a total planned capacity of 2GW for integrated wind, solar, and energy storage plus eco-agriculture, the project is expected to generate 3 billion kWh of electricity annually, establishing a benchmark for green circular economy and attracting international green capital.</p>
+            <p lang="en" style="text-align: justify;">With a total planned capacity of 2GW for integrated wind, solar, and energy storage plus eco-agriculture, the project is expected to generate 3 billion kWh of electricity annually, establishing a benchmark for green circular economy and attracting international green capital.</p>
         </div>
         <div class="project-item">
-            <i class="fas fa-charging-station" style="font-size: 2rem; color:#00d084;"></i>
+            <i class="fas fa-charging-station" aria-hidden="true" style="font-size: 2rem; color:#00d084;"></i>
             <h3 style="margin: 12px 0;">中亚跨境新能源枢纽</h3>
-            <h3 style="margin: 12px 0;">Central Asia Cross-border New Energy Hub</h3>
+            <h3 lang="en" style="margin: 12px 0;">Central Asia Cross-border New Energy Hub</h3>
             <p style="text-align: justify;">联合国际机构开发储能及智能微网，配套战略投资框架，服务一带一路新能源走廊。</p>
-            <p style="text-align: justify;">Collaborating with international institutions to develop energy storage and smart microgrids, supported by a strategic investment framework, serving the Belt and Road New Energy Corridor.</p>
+            <p lang="en" style="text-align: justify;">Collaborating with international institutions to develop energy storage and smart microgrids, supported by a strategic investment framework, serving the Belt and Road New Energy Corridor.</p>
         </div>
     </div>
 </section>
@@ -763,7 +832,7 @@
         <div><span class="stat-number">10+ 年</span><br>行业顶尖经验<br>Industry-Leading Expertise</div>
     </div>
     <p style="text-align: center; margin-top: 2rem;">项目每年减少碳排放约200万吨，为中亚能源结构转型和可持续发展注入强劲动力。</p>
-    <p style="text-align: center; margin-top: 2rem;">The project reduces carbon emissions by approximately 2 million tons annually, injecting strong momentum into the energy structure transformation and sustainable development of Central Asia.</p>
+    <p lang="en" style="text-align: center; margin-top: 2rem;">The project reduces carbon emissions by approximately 2 million tons annually, injecting strong momentum into the energy structure transformation and sustainable development of Central Asia.</p>
 </section>
 
 <!-- 增值能力: 财税/战略/移民细化（突出综合服务优势）-->
@@ -771,25 +840,25 @@
     <h2 class="section-title">专业服务优势  Professional Service Advantage</h2>
     <div style="display: flex; flex-wrap: wrap; gap: 1.8rem; justify-content: space-between;">
         <div class="serv-card" style="flex:1; background: rgba(10, 24, 22, 0.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); border-radius: 28px; padding: 1.5rem;">
-            <i class="fas fa-chart-pie" style="font-size: 2rem; color:#00d084;"></i>
+            <i class="fas fa-chart-pie" aria-hidden="true" style="font-size: 2rem; color:#00d084;"></i>
             <h3 style="margin: 1rem 0 0.5rem;">战略投资全案</h3>
-            <h3 style="margin: 1rem 0 0.5rem;">Strategic Investment Solutions</h3>
+            <h3 lang="en" style="margin: 1rem 0 0.5rem;">Strategic Investment Solutions</h3>
             <p style="text-align: justify;">行业分析、交易架构、跨境并购及绿地投资风险管理，确保复杂交易高效落地。</p>
-            <p style="text-align: justify;">Industry analysis, transaction structuring, cross-border M&A, and greenfield investment risk management, ensuring efficient execution of complex deals.</p>
+            <p lang="en" style="text-align: justify;">Industry analysis, transaction structuring, cross-border M&A, and greenfield investment risk management, ensuring efficient execution of complex deals.</p>
         </div>
         <div class="serv-card" style="flex:1; background: rgba(10, 24, 22, 0.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); border-radius: 28px; padding: 1.5rem;">
-            <i class="fas fa-file-invoice-dollar" style="font-size: 2rem; color:#00d084;"></i>
+            <i class="fas fa-file-invoice-dollar" aria-hidden="true" style="font-size: 2rem; color:#00d084;"></i>
             <h3 style="margin: 1rem 0 0.5rem;">国际财税筹划</h3>
-            <h3 style="margin: 1rem 0 0.5rem;">International Tax Planning</h3>
+            <h3 lang="en" style="margin: 1rem 0 0.5rem;">International Tax Planning</h3>
             <p style="text-align: justify;">离岸架构、双边税收协定应用、转移定价及合规咨询，提升投资收益。</p>
-            <p style="text-align: justify;">Offshore structuring, application of bilateral tax treaties, transfer pricing, and compliance consulting to enhance investment returns.</p>
+            <p lang="en" style="text-align: justify;">Offshore structuring, application of bilateral tax treaties, transfer pricing, and compliance consulting to enhance investment returns.</p>
         </div>
         <div class="serv-card" style="flex:1; background: rgba(10, 24, 22, 0.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); border-radius: 28px; padding: 1.5rem;">
-            <i class="fas fa-globe" style="font-size: 2rem; color:#00d084;"></i>
+            <i class="fas fa-globe" aria-hidden="true" style="font-size: 2rem; color:#00d084;"></i>
             <h3 style="margin: 1rem 0 0.5rem;">全球身份规划</h3>
-            <h3 style="margin: 1rem 0 0.5rem;">Global Identity Planning</h3>
+            <h3 lang="en" style="margin: 1rem 0 0.5rem;">Global Identity Planning</h3>
             <p style="text-align: justify;">移民、海外资产配置及家族办公室，实现国际化布局。</p>
-            <p style="text-align: justify;">Immigration, overseas asset allocation and family office, achieving internationalization.</p>
+            <p lang="en" style="text-align: justify;">Immigration, overseas asset allocation and family office, achieving internationalization.</p>
         </div>
     </div>
 </section>
@@ -797,11 +866,11 @@
 <!-- CTA -->
 <section class="cta-final">
    <div class="brand">
-      <img class="logo-img" src="logo/svg/yellowfir-logo-vertical-on-dark-blue.svg" alt="Yellowfir Group Limited" style="height:200px"/>
+      <img class="logo-img" src="logo/svg/yellowfir-logo-vertical-on-dark-blue.svg" alt="Yellowfir Group Limited 官方标志" width="253" height="200" decoding="async" style="height:200px"/>
     </div>
     <h2>一同<span class="italic text-gradient">点亮</span>下一个十年</h2>
-    <h3><span class="italic text-gradient">Lighting </span>The Next 10 Years Together</h3>
-    <p>无论您是寻求投资机会、跨境合作伙伴，还是希望布局绿色能源未来，Yellowfir 期待与您同行。<br/><em>Whether you seek investment opportunities, cross-border partners, or a place in the green-energy future, Yellowfir walks with you.</em></p>
+    <h3 lang="en"><span class="italic text-gradient">Lighting </span>The Next 10 Years Together</h3>
+    <p>无论您是寻求投资机会、跨境合作伙伴，还是希望布局绿色能源未来，Yellowfir 期待与您同行。<br/><em lang="en">Whether you seek investment opportunities, cross-border partners, or a place in the green-energy future, Yellowfir walks with you.</em></p>
 </section>
 
 
@@ -819,45 +888,45 @@
 <section id="software" class="section">
     <h2 class="section-title">软件产品 · Software</h2>
     <p style="text-align:center;color:#9fc0b8;margin:-6px 0 26px;font-size:.95rem;">两款桌面软件（各有独立产品页与价格）＋ 一部美国税务实务手册 · Two desktop apps (each with its own product page and pricing) plus a U.S. tax handbook</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:26px;">
 
       <div style="background:rgba(0,208,132,.05);border:1px solid rgba(0,208,132,.28);border-radius:14px;padding:20px;display:flex;flex-direction:column;">
         <div class="shots" data-ms="4200" role="img" aria-label="RES Financial Model 界面截图">
-          <img class="on" src="software/res-01.png" alt="RES Financial Model · 核心指标总览">
-          <img src="software/res-02.png" alt="RES Financial Model · 项目现金流">
-          <img src="software/res-03.png" alt="RES Financial Model · 敏感度分析">
-          <img src="software/res-04.png" alt="RES Financial Model · 决策信息模版">
+          <img class="on" src="software/res-01.jpg" alt="RES Financial Model · 核心指标总览" loading="lazy" decoding="async">
+          <img src="software/res-02.jpg" alt="RES Financial Model · 项目现金流" loading="lazy" decoding="async">
+          <img src="software/res-03.jpg" alt="RES Financial Model · 敏感度分析" loading="lazy" decoding="async">
+          <img src="software/res-04.jpg" alt="RES Financial Model · 决策信息模版" loading="lazy" decoding="async">
         </div>
-        <h3 style="color:#00d084;font-size:1.25rem;margin:0 0 8px;display:flex;align-items:center;gap:8px;"><span style="width:40px;height:40px;overflow:hidden;display:block;flex:none;"><img src="res-icon.png" alt="RES Financial Model 应用图标" width="50" height="50" style="display:block;width:49.7px;height:49.7px;margin:-4.86px;"></span>RES Financial Model</h3>
+        <h3 style="color:#00d084;font-size:1.25rem;margin:0 0 8px;display:flex;align-items:center;gap:8px;"><span style="width:40px;height:40px;overflow:hidden;display:block;flex:none;"><img src="res-icon.png" alt="RES Financial Model 应用图标" width="50" height="50" decoding="async" style="display:block;width:49.7px;height:49.7px;margin:-4.86px;"></span>RES Financial Model</h3>
         <p style="margin:0 0 8px;font-size:.94rem;">面向光伏、风电与储能项目的专业财务分析桌面软件（macOS / Windows）：14 张专业报表、WACC 三币种与敏感度、LCOE、情景对比，支持多语言界面与双语对照导出。</p>
-        <p style="margin:0 0 16px;color:#b8d2cb;font-size:.86rem;">Professional financial modeling for renewable energy projects — 14 statements, multi-currency WACC, LCOE and scenarios.</p>
+        <p lang="en" style="margin:0 0 16px;color:#b8d2cb;font-size:.86rem;">Professional financial modeling for renewable energy projects — 14 statements, multi-currency WACC, LCOE and scenarios.</p>
         <a href="https://resmodel.com/" target="_blank" rel="noopener" style="display:inline-block;margin-top:auto;align-self:flex-start;background:#00d084;color:#0a1a1a;padding:11px 22px;border-radius:6px;text-decoration:none;font-weight:600;">前往 resmodel.com 了解与购买 · Visit resmodel.com →</a>
       </div>
 
       <div style="background:rgba(86,188,244,.06);border:1px solid rgba(86,188,244,.30);border-radius:14px;padding:20px;display:flex;flex-direction:column;">
         <div class="shots" data-ms="4600" role="img" aria-label="SentenceEcho 界面截图">
-          <img class="on" src="software/se-01.png" alt="SentenceEcho · 视频左侧显示单句循环与跟读提示">
-          <img src="software/se-02.png" alt="SentenceEcho · 英文界面">
-          <img src="software/se-03.png" alt="SentenceEcho · 音标拼写查字">
-          <img src="software/se-04.png" alt="SentenceEcho · 错词本">
+          <img class="on" src="software/se-01.jpg" alt="SentenceEcho · 视频左侧显示单句循环与跟读提示" loading="lazy" decoding="async">
+          <img src="software/se-02.jpg" alt="SentenceEcho · 英文界面" loading="lazy" decoding="async">
+          <img src="software/se-03.jpg" alt="SentenceEcho · 音标拼写查字" loading="lazy" decoding="async">
+          <img src="software/se-04.jpg" alt="SentenceEcho · 错词本" loading="lazy" decoding="async">
         </div>
-        <h3 style="color:#56BCF4;font-size:1.25rem;margin:0 0 8px;display:flex;align-items:center;gap:8px;"><span style="width:40px;height:40px;overflow:hidden;display:block;flex:none;"><img src="se-icon.png" alt="SentenceEcho 应用图标" width="50" height="50" style="display:block;width:49.7px;height:49.7px;margin:-4.86px;"></span>SentenceEcho（逐句）</h3>
+        <h3 style="color:#56BCF4;font-size:1.25rem;margin:0 0 8px;display:flex;align-items:center;gap:8px;"><span style="width:40px;height:40px;overflow:hidden;display:block;flex:none;"><img src="se-icon.png" alt="SentenceEcho 应用图标" width="50" height="50" decoding="async" style="display:block;width:49.7px;height:49.7px;margin:-4.86px;"></span>SentenceEcho（逐句）</h3>
         <p style="margin:0 0 8px;font-size:.94rem;">功能最全面的语言听写、复读学习工具：把听到的话一句一句听写下来，强化复读（任意 A-B / 当前句 / 单句 N 次循环）、Word 式文稿、跟随校验、听音与拼写查字、硬字幕处理、错词导出。</p>
-        <p style="margin:0 0 16px;color:#b8d2cb;font-size:.86rem;">The most comprehensive dictation and repeat tool for language learning — it writes down what you hear sentence by sentence, with a repeat engine (A-B / current sentence / N times), Word-style manuscript, follow-along checking, lookup by sound and subtitle removal.</p>
+        <p lang="en" style="margin:0 0 16px;color:#b8d2cb;font-size:.86rem;">The most comprehensive dictation and repeat tool for language learning — it writes down what you hear sentence by sentence, with a repeat engine (A-B / current sentence / N times), Word-style manuscript, follow-along checking, lookup by sound and subtitle removal.</p>
         <a href="https://www.sentenceecho.com/" target="_blank" rel="noopener" style="display:inline-block;margin-top:auto;align-self:flex-start;background:#56BCF4;color:#08131c;padding:11px 22px;border-radius:6px;text-decoration:none;font-weight:600;">前往 sentenceecho.com 了解与购买 · Visit sentenceecho.com →</a>
       </div>
 
 
       <div style="background:rgba(201,154,46,.06);border:1px solid rgba(201,154,46,.32);border-radius:14px;padding:20px;display:flex;flex-direction:column;">
         <a href="https://www.amazon.com/dp/B0H7HQ1MWG" target="_blank" rel="noopener noreferrer" style="display:block;"><div class="shots is-book" data-ms="5600" role="img" aria-label="美国税务筹划手册 内页">
-          <img class="on" src="software/book-01.png" alt="美国税务筹划手册 · 封面与封底">
-          <img src="software/book-02.png" alt="美国税务筹划手册 · 目录（一）">
-          <img src="software/book-03.png" alt="美国税务筹划手册 · 前言与目录（二）">
-          <img src="software/book-04.png" alt="美国税务筹划手册 · 内文样页">
+          <img class="on" src="software/book-01.jpg" alt="美国税务筹划手册 · 封面与封底" loading="lazy" decoding="async">
+          <img src="software/book-02.jpg" alt="美国税务筹划手册 · 目录（一）" loading="lazy" decoding="async">
+          <img src="software/book-03.jpg" alt="美国税务筹划手册 · 前言与目录（二）" loading="lazy" decoding="async">
+          <img src="software/book-04.jpg" alt="美国税务筹划手册 · 内文样页" loading="lazy" decoding="async">
         </div></a>
         <h3 style="color:#d9b552;font-size:1.25rem;margin:0 0 8px;">美国税务筹划手册 · U.S. Tax Planning Handbook</h3>
         <p style="margin:0 0 8px;font-size:.94rem;">以实务视角贯通美国税制：个人所得税、公司税、跨境架构与合规申报，附计算示例与可落地的筹划路径。全面通达美国税务实务。</p>
-        <p style="margin:0 0 12px;color:#b8d2cb;font-size:.86rem;">A practical walk-through of U.S. taxation — individual and corporate tax, cross-border structuring and filing, with worked examples.</p>
+        <p lang="en" style="margin:0 0 12px;color:#b8d2cb;font-size:.86rem;">A practical walk-through of U.S. taxation — individual and corporate tax, cross-border structuring and filing, with worked examples.</p>
         <p style="margin:0 0 16px;color:#b8d2cb;font-size:.85rem;">作者 Author：Jing Zhang, MBA　|　ISBN：979-8-18472-135-4</p>
         <a href="https://www.amazon.com/dp/B0H7HQ1MWG" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:auto;align-self:flex-start;background:#d9b552;color:#14110a;padding:11px 22px;border-radius:6px;text-decoration:none;font-weight:600;">在 Amazon 查看详情 · View on Amazon →</a>
       </div>
@@ -885,7 +954,7 @@
                 <i class="fas fa-map-marker-alt" style="font-size: 1.4rem; color:#00d084; margin-top: 2px;"></i>
                 <div>
                     <strong>香港总部 · Hong Kong headquarters：</strong><br>
-                    Rm 430 4/F, 143 Wai Yip Street, Kwun Tong, Hong Kong
+                    <span lang="en">Rm 430 4/F, 143 Wai Yip Street, Kwun Tong, Hong Kong</span>
                 </div>
             </div>
         </div>
@@ -898,20 +967,21 @@
                 <a href="https://resmodel.com/demo.html" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#00d084;color:#0a1a1a;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;font-size:0.85rem;transition:all .2s" onmouseover="this.style.background='#00e894'" onmouseout="this.style.background='#00d084'">🚀 體驗 RE 金融模型 / Try RE Financial Model</a>
             </div>
             <div style="margin-top: 20px;">
-                <a href="https://www.linkedin.com/in/yellowfir" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block;">
-                    <i class="fab fa-linkedin" style="font-size: 1.8rem; margin-right: 18px; cursor: pointer; opacity:0.8; color: #eef5f2;"></i>
+                <a href="https://www.linkedin.com/in/yellowfir" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="text-decoration: none; display: inline-block;">
+                    <i class="fab fa-linkedin" aria-hidden="true" style="font-size: 1.8rem; margin-right: 18px; cursor: pointer; opacity:0.8; color: #eef5f2;"></i>
                 </a>
-                <a href="https://twitter.com/xwindowscn" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block;">
-                    <i class="fab fa-twitter" style="font-size: 1.8rem; margin-right: 18px; cursor: pointer; opacity:0.8; color: #eef5f2;"></i>
+                <a href="https://twitter.com/xwindowscn" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" style="text-decoration: none; display: inline-block;">
+                    <i class="fab fa-twitter" aria-hidden="true" style="font-size: 1.8rem; margin-right: 18px; cursor: pointer; opacity:0.8; color: #eef5f2;"></i>
                 </a>
-               <a href="https://wa.me/85262713196" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block;">
-                    <i class="fab fa-whatsapp" style="font-size: 1.8rem; margin-right: 18px; cursor: pointer; opacity:0.8; color: #eef5f2;"></i>
+               <a href="https://wa.me/85262713196" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="text-decoration: none; display: inline-block;">
+                    <i class="fab fa-whatsapp" aria-hidden="true" style="font-size: 1.8rem; margin-right: 18px; cursor: pointer; opacity:0.8; color: #eef5f2;"></i>
                 </a>
             </div>
         </div>
     </div>
 </section>
 
+</main>
 
 <script>
 (function () {
@@ -941,11 +1011,11 @@
 <footer class="site">
   <div class="container">
     <div class="brand">
-        <img class="foot-logo" src="New%20yellowfir%20Logo%20(WhiteText%2BblueTrunk)%20.png" alt="Yellowfir Group Limited" style="height:96px;width:auto;display:block;margin:0 auto 14px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))">
-        <div class="tag">Green Energy · Investment · Consultant</div>
+        <img class="foot-logo" src="logo/svg/yellowfir-logo-vertical-on-dark-blue.svg" alt="Yellowfir Group Limited 官方标志" width="121" height="96" loading="lazy" decoding="async" style="height:96px;width:auto;display:block;margin:0 auto 14px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))">
+        <div class="tag" lang="en">Green Energy · Investment · Consultant</div>
     </div>
     <div>© <script>document.write(new Date().getFullYear())</script> Yellowfir Group Limited. All rights reserved.</div>
-    <div class="meta">Hong Kong · Company Reg. No. 78751009</div>
+    <div class="meta" lang="en">Hong Kong · Company Reg. No. 78751009</div>
     <div class="meta" style="margin-top:10px;">
       <a href="#software" style="color:#9fd8c8;text-decoration:none;margin:0 8px;">软件 Software</a>
       <a href="terms.html" style="color:#9fd8c8;text-decoration:none;margin:0 8px;">服务条款 Terms</a>
@@ -954,3 +1024,25 @@
     </div>
   </div>
 </footer>
+
+<script>
+/* 当前区块导航状态：滚动到哪节即给对应导航项加 aria-current，不改变视觉 */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if (!('IntersectionObserver' in window) || sections.indexOf(null) !== -1) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var index = sections.indexOf(entry.target);
+      links.forEach(function (a, i) {
+        if (i === index) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+  sections.forEach(function (s) { observer.observe(s); });
+})();
+</script>
+</body>
+</html>
